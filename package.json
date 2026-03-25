@@ -1,0 +1,22 @@
+{
+  "name": "optimize-videos",
+  "version": "1.0.0",
+  "description": "Pipeline de optimización de videos .mp4 usando ffmpeg + Gulp dentro de Docker",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "optimize": "gulp optimize",
+    "thumbnail": "gulp thumbnail",
+    "all": "gulp all",
+    "docker:build": "docker compose build",
+    "docker:optimize": "docker compose run --rm optimizer",
+    "docker:thumbnail": "docker compose run --rm thumbnail",
+    "docker:all": "docker compose run --rm all"
+  },
+  "dependencies": {
+    "fluent-ffmpeg": "^2.1.3",
+    "gulp": "^4.0.2"
+  }
+}

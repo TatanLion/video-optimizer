@@ -1,0 +1,40 @@
+# ── Dependencies ──────────────────────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# ── Environment — contains sensitive configuration, NEVER commit ──────────────
+.env
+
+# ── Video files — large media files do not belong in git ─────────────────────
+input/*.mp4
+input/*.mov
+input/*.avi
+input/*.mkv
+output/*.mp4
+output/*.mov
+output/*.jpg
+output/*.jpeg
+output/*.png
+output/*.gif
+
+# ── OS artifacts ──────────────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ── Editor artifacts ──────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── Logs ──────────────────────────────────────────────────────────────────────
+logs/
+*.log
+
+# ── Docker local build cache ──────────────────────────────────────────────────
+.docker/

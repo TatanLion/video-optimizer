@@ -1,0 +1,72 @@
+services:
+  # ── Optimize: re-encodes and compresses all .mp4 in ./input ──────────────
+  optimizer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    volumes:
+      - ./input:/app/input:ro    # Input mounted read-only — source files never modified
+      - ./output:/app/output
+    # Resource limits — prevent runaway ffmpeg jobs from starving the host
+    deploy:
+      resources:
+        limits:
+          cpus: "4.0"
+          memory: 4G
+    # No network required — pure local file processing
+    network_mode: none
+    restart: "no"
+    # Prevent privilege escalation inside the container
+    security_opt:
+      - no-new-privileges:true
+    # Writable temp space for ffmpeg intermediate files
+    tmpfs:
+      - /tmp:size=512m
+
+  # ── Thumbnail: extracts a .jpg preview from each video ───────────────────
+  thumbnail:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["thumbnail"]
+    env_file:
+      - .env
+    volumes:
+      - ./input:/app/input:ro
+      - ./output:/app/output
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+    network_mode: none
+    restart: "no"
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:size=256m
+
+  # ── All: optimize + thumbnail in sequence ────────────────────────────────
+  all:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["all"]
+    env_file:
+      - .env
+    volumes:
+      - ./input:/app/input:ro
+      - ./output:/app/output
+    deploy:
+      resources:
+        limits:
+          cpus: "4.0"   # matches optimizer — all runs optimize first
+          memory: 4G
+    network_mode: none
+    restart: "no"
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:size=512m

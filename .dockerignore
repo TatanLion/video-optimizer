@@ -1,0 +1,31 @@
+# Video files — never sent to the build context (keeps builds fast)
+input/
+output/
+
+# Runtime artifacts
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Environment — never bake secrets into the image
+.env
+
+# Git
+.git/
+.gitignore
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+logs/
+*.log
