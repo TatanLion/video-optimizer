@@ -1,5 +1,5 @@
 services:
-  # ── Optimize: re-encodes and compresses all .mp4 in ./input ──────────────
+  # optimize: re-encodes all .mp4 in ./input
   optimizer:
     build:
       context: .
@@ -7,25 +7,21 @@ services:
     env_file:
       - .env
     volumes:
-      - ./input:/app/input:ro    # Input mounted read-only — source files never modified
+      - ./input:/app/input:ro  # read-only — originals never modified
       - ./output:/app/output
-    # Resource limits — prevent runaway ffmpeg jobs from starving the host
     deploy:
       resources:
         limits:
           cpus: "4.0"
           memory: 4G
-    # No network required — pure local file processing
-    network_mode: none
+    network_mode: none  # no external calls needed
     restart: "no"
-    # Prevent privilege escalation inside the container
     security_opt:
       - no-new-privileges:true
-    # Writable temp space for ffmpeg intermediate files
     tmpfs:
-      - /tmp:size=512m
+      - /tmp:size=512m  # ffmpeg intermediate files
 
-  # ── Thumbnail: extracts a .jpg preview from each video ───────────────────
+  # thumbnail: extracts .jpg preview from each video
   thumbnail:
     build:
       context: .
@@ -48,7 +44,7 @@ services:
     tmpfs:
       - /tmp:size=256m
 
-  # ── All: optimize + thumbnail in sequence ────────────────────────────────
+  # all: optimize → thumbnails from output
   all:
     build:
       context: .
@@ -62,7 +58,7 @@ services:
     deploy:
       resources:
         limits:
-          cpus: "4.0"   # matches optimizer — all runs optimize first
+          cpus: "4.0"  # same as optimizer — runs it first
           memory: 4G
     network_mode: none
     restart: "no"
